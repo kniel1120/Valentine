@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Irishley Ibañez… will you be my Valentine? 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Poppins:400,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Dancing+Script:700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #ffe4ec;
+      --cream: #fff8f0;
+      --accent: #ff6f91;
+      --red: #ff3e6c;
+      --heart: #ffb6c1;
+      --shadow: 0 4px 16px rgba(255, 111, 145, 0.08);
+      --font-main: 'Poppins', sans-serif;
+      --font-script: 'Dancing Script', cursive;
+      --sparkle: #fff0f6;
+      --glow: 0 0 18px 4px #ffb6c1, 0 0 8px 2px #ff6f91;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 60% 10%, #ffe4ec 60%, #fff8f0 100%);
+      min-height: 100vh;
+      font-family: var(--font-main);
+      color: #3d2c2e;
+      overflow-x: hidden;
+    }
+    body {
+      position: relative;
+      min-height: 100vh;
+    }
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .sparkle {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: radial-gradient(circle, var(--sparkle) 60%, transparent 100%);
+      border-radius: 50%;
+      opacity: 0.7;
+      pointer-events: none;
+      animation: sparkleFloat 7s linear infinite;
+    }
+    @keyframes sparkleFloat {
+      0% { opacity: 0.7; transform: translateY(100vh) scale(0.7); }
+      80% { opacity: 0.7; }
+      100% { opacity: 0; transform: translateY(-10vh) scale(1.2); }
+    }
+    .heart {
+      position: absolute;
+      width: 32px;
+      height: 32px;
+      background: var(--heart);
+      opacity: 0.7;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      transform: rotate(-45deg);
+      animation: floatHeart 8s linear infinite;
+    }
+    .heart::before, .heart::after {
+      content: '';
+      position: absolute;
+      background: var(--heart);
+      border-radius: 50%;
+    }
+    .heart::before {
+      width: 32px;
+      height: 32px;
+      left: -16px;
+      top: 0;
+    }
+    .heart::after {
+      width: 32px;
+      height: 32px;
+      left: 0;
+      top: -16px;
+    }
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(100vh) scale(1) rotate(-45deg);
+        opacity: 0.7;
+      }
+      80% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.2) rotate(-45deg);
+        opacity: 0;
+      }
+    }
+    .center-card {
+        border: 2.5px solid #ffb6c1;
+        box-shadow: var(--glow);
+      position: relative;
+      z-index: 1;
+      max-width: 370px;
+      margin: 0 auto;
+      top: 8vh;
+      background: var(--pink);
+      border-radius: 2rem;
+      box-shadow: var(--shadow);
+      padding: 2.2rem 1.5rem 2.5rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 420px;
+      transition: box-shadow 0.2s;
+    }
+    .center-card:focus-within, .center-card:hover {
+      box-shadow: 0 8px 32px rgba(255, 111, 145, 0.16);
+    }
+    .main-title {
+      font-family: var(--font-script);
+      font-size: 2.1rem;
+      color: var(--accent);
+      text-align: center;
+      margin-bottom: 0.7rem;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+    }
+    .subtitle {
+      font-size: 1.1rem;
+      color: #a14a5a;
+      text-align: center;
+      margin-bottom: 2.2rem;
+      font-weight: 500;
+    }
+    .btn-row {
+      display: flex;
+      gap: 1.2rem;
+      margin-bottom: 0.7rem;
+      position: relative;
+      width: 100%;
+      justify-content: center;
+    }
+    .val-btn {
+      font-family: var(--font-main);
+      font-size: 1.1rem;
+      font-weight: 600;
+      padding: 0.9em 2.1em;
+      border: none;
+      border-radius: 2em;
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(255, 111, 145, 0.13);
+      cursor: pointer;
+      transition: transform 0.13s cubic-bezier(.68,-0.55,.27,1.55), box-shadow 0.13s;
+      outline: none;
+      position: relative;
+      z-index: 2;
+      min-width: 90px;
+      margin-bottom: 0.2rem;
+    }
+    .val-btn:active {
+      transform: scale(0.96);
+    }
+    .val-btn.yes {
+      background: linear-gradient(90deg, var(--accent), var(--red));
+      box-shadow: 0 2px 12px rgba(255, 62, 108, 0.13);
+    }
+    .val-btn.no {
+      background: linear-gradient(90deg, #f7b2c2, #ffb6c1);
+      color: #a14a5a;
+      box-shadow: 0 2px 8px rgba(255, 182, 193, 0.13);
+    }
+    .no-msg {
+      font-size: 0.98rem;
+      color: #b85a6a;
+      margin-top: 0.2rem;
+      text-align: center;
+      min-height: 1.2em;
+      transition: opacity 0.3s;
+      opacity: 1;
+    }
+    .no-msg.hidden {
+      opacity: 0;
+    }
+    /* Confetti/Hearts burst */
+    .burst {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      pointer-events: none;
+      z-index: 10;
+      width: 0;
+      height: 0;
+    }
+    .burst-heart {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      background: var(--red);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      transform: rotate(-45deg);
+      opacity: 0.85;
+      animation: burstHeart 0.8s cubic-bezier(.68,-0.55,.27,1.55) forwards;
+    }
+    .burst-heart::before, .burst-heart::after {
+      content: '';
+      position: absolute;
+      background: var(--red);
+      border-radius: 50%;
+    }
+    .burst-heart::before {
+      width: 28px;
+      height: 28px;
+      left: -14px;
+      top: 0;
+    }
+    .burst-heart::after {
+      width: 28px;
+      height: 28px;
+      left: 0;
+      top: -14px;
+    }
+    @keyframes burstHeart {
+      0% { opacity: 0.85; transform: scale(0.7) rotate(-45deg);}
+      80% { opacity: 1; }
+      100% { opacity: 0; transform: scale(1.7) translate(var(--tx), var(--ty)) rotate(-45deg);}
+    }
+    /* Timeline */
+    .timeline-section {
+      width: 100vw;
+      min-height: 100vh;
+      background: var(--cream);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 0 2.5rem 0;
+      position: relative;
+      z-index: 1;
+      overflow-x: hidden;
+      animation: fadeIn 0.7s;
+    }
+    .timeline-title {
+      font-family: var(--font-script);
+      font-size: 2rem;
+      color: var(--accent);
+      margin: 2.2rem 0 1.2rem 0;
+      text-align: center;
+      letter-spacing: 0.01em;
+    }
+    .timeline {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 0 0.5rem;
+    }
+    .timeline-progress {
+      position: absolute;
+      left: 24px;
+      top: 0;
+      width: 8px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--accent), var(--red));
+      border-radius: 4px;
+      opacity: 0.13;
+      z-index: 0;
+    }
+    .timeline-progress-fill {
+      position: absolute;
+      left: 24px;
+      top: 0;
+      width: 8px;
+      background: linear-gradient(to bottom, var(--accent), var(--red));
+      border-radius: 4px;
+      z-index: 1;
+      transition: height 0.3s;
+    }
+    .timeline-entry {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 2.2rem;
+      position: relative;
+      z-index: 2;
+    }
+    .timeline-dot {
+      width: 32px;
+      height: 32px;
+      background: var(--accent);
+      border-radius: 50%;
+      margin-right: 1.1rem;
+      margin-top: 0.5rem;
+      box-shadow: 0 2px 8px rgba(255, 111, 145, 0.13);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .timeline-card {
+      background: #fff;
+      border-radius: 1.2rem;
+      box-shadow: var(--shadow);
+      padding: 1.1rem 1.2rem 1.1rem 1.2rem;
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .timeline-label {
+      font-family: var(--font-script);
+      font-size: 1.1rem;
+      color: var(--accent);
+      margin-bottom: 0.1rem;
+    }
+    .timeline-caption {
+      font-size: 1rem;
+      color: #a14a5a;
+      margin-bottom: 0.2rem;
+    }
+    .timeline-photo {
+      width: 100%;
+      height: 90px;
+      background: linear-gradient(135deg, #ffe4ec 60%, #fff8f0 100%);
+      border-radius: 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #b85a6a;
+      font-size: 1rem;
+      font-weight: 500;
+      margin-top: 0.2rem;
+      border: 1.5px dashed #ffb6c1;
+      user-select: none;
+    }
+    .timeline-end-card {
+      background: linear-gradient(135deg, #fff8f0 60%, #ffe4ec 100%);
+      border-radius: 1.5rem;
+      box-shadow: 0 2px 16px rgba(255, 111, 145, 0.09);
+      padding: 2rem 1.2rem 2.2rem 1.2rem;
+      margin: 2.5rem 0 1.5rem 0;
+      text-align: center;
+      font-size: 1.2rem;
+      color: #a14a5a;
+      font-family: var(--font-main);
+      max-width: 350px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .timeline-end-card .big {
+      font-family: var(--font-script);
+      font-size: 1.3rem;
+      color: var(--accent);
+      margin-bottom: 0.7rem;
+      display: block;
+    }
+    .timeline-end-btn {
+      margin-top: 1.2rem;
+      font-family: var(--font-main);
+      font-size: 1.1rem;
+      font-weight: 600;
+      padding: 0.8em 2em;
+      border: none;
+      border-radius: 2em;
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(255, 111, 145, 0.13);
+      cursor: pointer;
+      transition: transform 0.13s, box-shadow 0.13s;
+      outline: none;
+    }
+    .timeline-end-btn:active {
+      transform: scale(0.96);
+    }
+    /* Love Letter Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 228, 236, 0.93);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.5s;
+    }
+    .love-modal {
+        box-shadow: 0 4px 32px rgba(255, 111, 145, 0.13), var(--glow);
+        border: 2.5px solid #ffb6c1;
+        box-shadow: 0 2px 16px rgba(255, 111, 145, 0.09), var(--glow);
+        border: 2.5px solid #ffb6c1;
+      background: #fff8f0;
+      border-radius: 1.7rem;
+      box-shadow: 0 4px 32px rgba(255, 111, 145, 0.13);
+      padding: 2.2rem 1.5rem 2.5rem 1.5rem;
+      max-width: 370px;
+      width: 95vw;
+      text-align: center;
+      position: relative;
+      font-family: var(--font-main);
+      animation: slideUp 0.6s cubic-bezier(.68,-0.55,.27,1.55);
+    }
+    .love-modal h2 {
+      font-family: var(--font-script);
+      font-size: 2rem;
+      color: var(--accent);
+      margin-bottom: 1.1rem;
+    }
+    .love-modal .letter-text {
+      font-size: 1.1rem;
+      color: #a14a5a;
+      margin-bottom: 1.2rem;
+      line-height: 1.6;
+    }
+    .love-modal .reasons-title {
+      font-family: var(--font-script);
+      font-size: 1.1rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .love-modal ul {
+      text-align: left;
+      margin: 0 auto 1.2rem auto;
+      padding: 0 0 0 1.2em;
+      max-width: 300px;
+      color: #b85a6a;
+      font-size: 1.05rem;
+    }
+    .love-modal li {
+      margin-bottom: 0.4em;
+    }
+    .love-modal .modal-btn-row {
+      display: flex;
+      gap: 1.1rem;
+      justify-content: center;
+      margin-top: 1.2rem;
+    }
+    .love-modal .modal-btn {
+      font-family: var(--font-main);
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 0.7em 1.5em;
+      border: none;
+      border-radius: 2em;
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(255, 111, 145, 0.13);
+      cursor: pointer;
+      transition: transform 0.13s, box-shadow 0.13s;
+      outline: none;
+    }
+    .love-modal .modal-btn:active {
+      transform: scale(0.96);
+    }
+    .love-modal .tip {
+      font-size: 0.98rem;
+      color: #b85a6a;
+      margin-top: 0.7rem;
+      text-align: center;
+      min-height: 1.2em;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { transform: translateY(60px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    /* Transitions */
+    .fade-out {
+      animation: fadeOut 0.6s forwards;
+    }
+    @keyframes fadeOut {
+      to { opacity: 0; transform: translateY(40px);}
+    }
+    .fade-in {
+      animation: fadeIn 0.7s;
+    }
+    /* Responsive */
+    @media (max-width: 500px) {
+      .center-card, .love-modal {
+        padding: 1.2rem 0.5rem 1.5rem 0.5rem;
+        max-width: 98vw;
+      }
+      .timeline {
+        max-width: 99vw;
+      }
+      .timeline-end-card {
+        max-width: 98vw;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-bg" aria-hidden="true"></div>
+  <!-- Landing Page -->
+  <main id="landing" class="center-card" tabindex="-1">
+    <div class="main-title" id="mainTitle"></div>
+    <div class="subtitle" id="mainSubtitle"></div>
+    <div class="btn-row">
+      <button class="val-btn yes" id="yesBtn" type="button">Yes</button>
+      <button class="val-btn no" id="noBtn" type="button" style="position: absolute; left: 50%; transform: translateX(60px);">No</button>
+    </div>
+    <div class="no-msg hidden" id="noMsg"></div>
+    <div class="burst" id="burst"></div>
+  </main>
+  <!-- Timeline Page -->
+  <section id="timelineSection" class="timeline-section" style="display:none;">
+    <div class="timeline-title">Our Little Timeline 💌</div>
+    <div class="timeline" id="timeline">
+      <div class="timeline-progress"></div>
+      <div class="timeline-progress-fill" id="timelineProgressFill" style="height:0;"></div>
+      <!-- Timeline entries injected here -->
+    </div>
+    <div class="timeline-end-card" id="timelineEndCard" style="display:none;">
+      <span class="big">And my favorite moment is still… choosing you.</span>
+      <div>Happy Valentine’s Day, <span id="timelineName"></span> 💖</div>
+      <button class="timeline-end-btn" id="openFinalBtn" type="button">Open my final message</button>
+    </div>
+  </section>
+    <!-- Custom Aesthetic Popup -->
+    <div id="customPopup" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(255,228,236,0.85); z-index:9999; align-items:center; justify-content:center;">
+      <div style="background:var(--pink); border-radius:1.5rem; box-shadow:0 4px 32px rgba(255,111,145,0.13); padding:2.2rem 1.5rem; max-width:320px; width:90vw; text-align:center; font-family:var(--font-main);">
+        <div style="font-family: var(--font-script); color: var(--accent); font-size:1.5rem; margin-bottom:0.7rem;">Surprise! 💖</div>
+        <div style="font-size:1.08rem; color:#a14a5a; margin-bottom:1.2rem;">I hope you like my gift for you, baby!</div>
+        <button id="closePopupBtn" class="modal-btn" style="margin-top:0.5rem;">Close</button>
+      </div>
+    </div>
+  <!-- Love Letter Modal -->
+  <div class="modal-bg" id="modalBg" style="display:none;">
+    <div class="love-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h2 id="modalTitle">My Love Letter</h2>
+      <div class="letter-text" id="loveLetterText"></div>
+      <div class="reasons-title">Reasons I love you</div>
+      <ul id="reasonsList"></ul>
+      <div class="modal-btn-row">
+        <button class="modal-btn" id="replayBtn" type="button">Replay</button>
+        <button class="modal-btn" id="saveBtn" type="button">Save this</button>
+      </div>
+      <div class="tip" id="saveTip"></div>
+        <!-- Gift Button Outside Modal -->
+        <div id="giftBtnOutsideContainer" style="display:none; justify-content:center; margin-top:1.2rem;">
+          <button class="modal-btn" id="giftBtnOutside" type="button">Open your gift</button>
+        </div>
+      <!-- Gift Modal -->
+      <div class="modal-bg" id="giftModalBg" style="display:none;">
+        <div class="love-modal" style="max-width:370px;">
+          <h2 style="font-family: var(--font-script); color: var(--accent); font-size:2rem;">Your Valentine Gift 🎁</h2>
+          <div style="margin-bottom:1.2rem; color:#a14a5a; font-size:1.1rem;">Love, here's a little surprise for you!<br>Thank you for being my lablab. 💗</div>
+          <div id="giftSpecialMsg" style="color:#ff3e6c; font-size:1.08rem; font-weight:600; margin-bottom:1.1rem; display:none;">i Hope you like my gift for you Bbay</div>
+          <div style="display:flex; justify-content:center; margin-bottom:1.2rem;">
+            <div id="giftAnimation" style="width:120px; height:120px; position:relative;"></div>
+          </div>
+          <div style="color:#b85a6a; font-size:1.05rem; margin-bottom:1.2rem;">You are my favorite gift every day, baby!</div>
+          <button class="modal-btn" id="giftReplayBtn" type="button">Replay</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- New Gift Page -->
+  <section id="giftPage" style="display:none; min-height:100vh; background:var(--cream); flex-direction:column; align-items:center; justify-content:center;">
+    <div style="background:var(--pink); border-radius:2rem; box-shadow:0 4px 16px rgba(255,111,145,0.08); padding:2.5rem 1.5rem; max-width:370px; margin:2rem auto; text-align:center;">
+      <h2 style="font-family: var(--font-script); color: var(--accent); font-size:2rem; margin-bottom:1.2rem;">I hope you like my gift for you baby</h2>
+      <div style="font-size:1.15rem; color:#a14a5a; margin-bottom:1.2rem;">Happy Valentines Day, I Vlove You So Much</div>
+      <button class="modal-btn" id="giftPageHomeBtn" type="button">Back to Start</button>
+    </div>
+  </section>
+  <script>
+    // --- CONFIGURATION OBJECT ---
+    const config = {
+      girlfriendName: "Irishley Ibañez",
+      nicknames: ["baby", "Love", "lablab"],
+      timeline: [
+        { label: "The beginning", caption: "When we first met, my world got brighter.", photo: "1.png" },
+        { label: "Our first date", caption: "Nervous, excited, and so happy to be with you.", photo: "2.png" },
+        { label: "That day at the park", caption: "Laughing together, feeling so close.", photo: "3.png" },
+        { label: "Our silly moments", caption: "Every giggle with you is a treasure.", photo: "4.png" },
+        { label: "Late night talks", caption: "Sharing dreams and secrets, just us.", photo: "5.png" },
+        { label: "Our adventures", caption: "Exploring new places, hand in hand.", photo: "6.png" },
+        { label: "The little things", caption: "Your smile, your hugs, your love.", photo: "7.png" },
+        { label: "Every day with you", caption: "Grateful for every moment, lablab.", photo: "8.png" }
+      ],
+      loveLetterText: "Baby… I’m so grateful for you. Every day, I choose you, and I’ll keep choosing you, Love. Thank you for being my partner, my best friend, and my lablab. Happy Valentine’s Day, Irishley. I love you so much.",
+      reasons: [
+        "You make me feel loved every day.",
+        "Your smile brightens my world.",
+        "You support me no matter what.",
+        "We laugh together, even at silly things.",
+        "You’re my favorite person, lablab."
+      ]
+    };
+
+
+    // --- HEARTS & SPARKLES BACKGROUND ---
+    function createHeartsAndSparkles() {
+      const bg = document.querySelector('.hearts-bg');
+      bg.innerHTML = '';
+      // More hearts for a fuller effect
+      for (let i = 0; i < 32; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        const left = Math.random() * 100;
+        const delay = Math.random() * 10;
+        const size = 22 + Math.random() * 32;
+        heart.style.left = left + 'vw';
+        heart.style.animationDelay = delay + 's';
+        heart.style.width = size + 'px';
+        heart.style.height = size + 'px';
+        heart.style.opacity = 0.45 + Math.random() * 0.5;
+        bg.appendChild(heart);
+      }
+      // Add sparkles for extra magic
+      for (let i = 0; i < 22; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        const left = Math.random() * 100;
+        const delay = Math.random() * 9;
+        const size = 12 + Math.random() * 18;
+        sparkle.style.left = left + 'vw';
+        sparkle.style.animationDelay = delay + 's';
+        sparkle.style.width = size + 'px';
+        sparkle.style.height = size + 'px';
+        sparkle.style.opacity = 0.3 + Math.random() * 0.5;
+        bg.appendChild(sparkle);
+      }
+    }
+    createHeartsAndSparkles();
+
+    // --- LANDING PAGE LOGIC ---
+    const mainTitle = document.getElementById('mainTitle');
+    const mainSubtitle = document.getElementById('mainSubtitle');
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const noMsg = document.getElementById('noMsg');
+    const burst = document.getElementById('burst');
+    let noTries = 0;
+    let noBtnPos = {x: 0, y: 0};
+
+    // Set text with nicknames
+    mainTitle.textContent = `${config.girlfriendName}… will you be my Valentine? 💖`;
+    mainSubtitle.textContent = `I made this just for you, ${config.nicknames[0]}.`;
+
+    // No button movement logic
+    function moveNoBtn() {
+      const card = document.querySelector('.center-card');
+      const btnRow = document.querySelector('.btn-row');
+      const cardRect = card.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+      const rowRect = btnRow.getBoundingClientRect();
+
+      // Card padding
+      const pad = 12;
+      // Calculate available area inside btnRow
+      const maxX = rowRect.width - btnRect.width - pad;
+      const maxY = cardRect.height - btnRow.offsetTop - btnRect.height - 30;
+      let x, y;
+      let tries = 0;
+      do {
+        x = Math.random() * maxX;
+        y = Math.random() * Math.max(0, maxY);
+        tries++;
+      } while (
+        Math.abs(x - noBtnPos.x) < 40 && Math.abs(y - noBtnPos.y) < 20 && tries < 10
+      );
+      noBtn.style.position = 'absolute';
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+      noBtnPos = {x, y};
+    }
+    function showNoMsg() {
+      if (noTries >= 6) {
+        noMsg.textContent = `Okay ${config.nicknames[2]}… just press Yes 💗`;
+        noMsg.classList.remove('hidden');
+      } else if (noTries >= 3) {
+        noMsg.textContent = `${config.nicknames[1]} 😤 you can’t click that one.`;
+        noMsg.classList.remove('hidden');
+      } else {
+        noMsg.classList.add('hidden');
+      }
+    }
+    function handleNoBtn(e) {
+      noTries++;
+      moveNoBtn();
+      showNoMsg();
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    noBtn.addEventListener('mouseenter', handleNoBtn);
+    noBtn.addEventListener('touchstart', handleNoBtn);
+    noBtn.addEventListener('click', handleNoBtn);
+
+    // --- YES BUTTON: CONFETTI/HEARTS BURST + TRANSITION ---
+    yesBtn.addEventListener('click', function() {
+      playBurst();
+      setTimeout(() => {
+        transitionToTimeline();
+      }, 900);
+    });
+
+    function playBurst() {
+      burst.innerHTML = '';
+      const n = 16;
+      for (let i = 0; i < n; i++) {
+        const h = document.createElement('div');
+        h.className = 'burst-heart';
+        const angle = (2 * Math.PI * i) / n;
+        const r = 80 + Math.random() * 30;
+        h.style.setProperty('--tx', `${Math.cos(angle) * r}px`);
+        h.style.setProperty('--ty', `${Math.sin(angle) * r}px`);
+        burst.appendChild(h);
+      }
+      setTimeout(() => { burst.innerHTML = ''; }, 900);
+    }
+
+    // --- TRANSITION TO TIMELINE ---
+    function transitionToTimeline() {
+      document.getElementById('landing').classList.add('fade-out');
+      setTimeout(() => {
+        document.getElementById('landing').style.display = 'none';
+        showTimeline();
+      }, 600);
+    }
+
+    // --- TIMELINE PAGE LOGIC ---
+    function showTimeline() {
+      const section = document.getElementById('timelineSection');
+      section.style.display = '';
+      section.classList.add('fade-in');
+      renderTimeline();
+      setTimeout(() => {
+        section.classList.remove('fade-in');
+      }, 800);
+    }
+    function renderTimeline() {
+      const timeline = document.getElementById('timeline');
+      timeline.innerHTML = `
+        <div class="timeline-progress"></div>
+        <div class="timeline-progress-fill" id="timelineProgressFill" style="height:0;"></div>
+      `;
+      config.timeline.forEach((entry, i) => {
+        const dot = `<div class="timeline-dot">💗</div>`;
+        let photoHtml = '';
+        if (entry.photo) {
+          photoHtml = `<img src="${entry.photo}" alt="Timeline photo" style="max-width:100%; max-height:320px; width:auto; height:auto; object-fit:contain; border-radius:0.7rem; display:block; background:#fff8f0; margin:0 auto;" />`;
+        } else {
+          photoHtml = `<span style=\"color:#b85a6a;\">No photo</span>`;
+        }
+        // Add floating hearts markup
+        let heartsHtml = '';
+        for (let h = 0; h < 6; h++) {
+          const left = Math.random() * 90;
+          const delay = Math.random() * 6;
+          const size = 18 + Math.random() * 18;
+          heartsHtml += `<div class="heart" style="position:absolute; left:${left}%; top:${Math.random()*80}%; width:${size}px; height:${size}px; opacity:0.7; animation:floatHeart ${6+Math.random()*4}s linear infinite; animation-delay:${delay}s;"></div>`;
+        }
+        const card = `
+          <div class="timeline-card" style="position:relative; overflow:hidden;">
+            ${heartsHtml}
+            <div class="timeline-label">${entry.label}</div>
+            <div class="timeline-caption">${entry.caption}</div>
+            <div class="timeline-photo" style="width:auto; height:auto; min-height:160px; display:flex; align-items:center; justify-content:center; background:#fff8f0; margin:0 auto; border-radius:0.7rem;">${photoHtml}</div>
+          </div>
+        `;
+        const entryDiv = document.createElement('div');
+        entryDiv.className = 'timeline-entry';
+        entryDiv.innerHTML = dot + card;
+        timeline.appendChild(entryDiv);
+      });
+      // End card
+      document.getElementById('timelineEndCard').style.display = '';
+      document.getElementById('timelineName').textContent = config.girlfriendName;
+      // Scroll progress
+      updateTimelineProgress();
+      document.getElementById('timeline').addEventListener('scroll', updateTimelineProgress);
+      window.addEventListener('scroll', updateTimelineProgress);
+    }
+    function updateTimelineProgress() {
+      const timeline = document.getElementById('timeline');
+      const fill = document.getElementById('timelineProgressFill');
+      const section = document.getElementById('timelineSection');
+      const rect = timeline.getBoundingClientRect();
+      const winH = window.innerHeight;
+      const totalH = timeline.scrollHeight - winH * 0.2;
+      const scrollY = window.scrollY + winH * 0.1 - section.offsetTop;
+      let percent = Math.max(0, Math.min(1, scrollY / totalH));
+      fill.style.height = `${percent * 100}%`;
+    }
+    // --- FINAL MESSAGE MODAL ---
+    document.getElementById('openFinalBtn').addEventListener('click', function() {
+      showModal();
+    });
+    function showModal() {
+      document.getElementById('modalBg').style.display = 'flex';
+      document.getElementById('loveLetterText').textContent = config.loveLetterText;
+      const ul = document.getElementById('reasonsList');
+      ul.innerHTML = '';
+      config.reasons.forEach(r => {
+        const li = document.createElement('li');
+        li.textContent = r;
+        ul.appendChild(li);
+      });
+      document.getElementById('saveTip').textContent = '';
+      // Hide gift button outside initially
+      document.getElementById('giftBtnOutsideContainer').style.display = 'none';
+      // Show gift button outside after 10s
+      if (window.giftBtnTimeout) clearTimeout(window.giftBtnTimeout);
+      window.giftBtnTimeout = setTimeout(() => {
+        document.getElementById('giftBtnOutsideContainer').style.display = 'flex';
+      }, 10000);
+    }
+    // --- MODAL BUTTONS ---
+    document.getElementById('replayBtn').addEventListener('click', function() {
+      document.getElementById('modalBg').style.display = 'none';
+      document.getElementById('timelineSection').style.display = 'none';
+      document.getElementById('landing').style.display = '';
+      document.getElementById('landing').classList.remove('fade-out');
+      noTries = 0;
+      noMsg.classList.add('hidden');
+      noBtn.style.left = '50%';
+      noBtn.style.top = '';
+      noBtnPos = {x: 0, y: 0};
+      window.scrollTo(0, 0);
+    });
+    document.getElementById('saveBtn').addEventListener('click', function() {
+      document.getElementById('saveTip').textContent = "You can screenshot this 💕";
+    });
+    // Gift button logic
+    // Gift button outside modal
+    document.getElementById('giftBtnOutside').addEventListener('click', function() {
+      document.getElementById('modalBg').style.display = 'none';
+      document.getElementById('giftModalBg').style.display = 'none';
+      document.getElementById('giftPage').style.display = 'flex';
+      document.getElementById('giftBtnOutsideContainer').style.display = 'none';
+      setTimeout(function() {
+        var popup = document.getElementById('customPopup');
+        popup.style.display = 'flex';
+      }, 300);
+            // Custom popup close button
+            document.getElementById('closePopupBtn').addEventListener('click', function() {
+              document.getElementById('customPopup').style.display = 'none';
+            });
+        document.getElementById('giftPageHomeBtn').addEventListener('click', function() {
+          document.getElementById('giftPage').style.display = 'none';
+          document.getElementById('landing').style.display = '';
+          document.getElementById('landing').classList.remove('fade-out');
+          noTries = 0;
+          noMsg.classList.add('hidden');
+          noBtn.style.left = '50%';
+          noBtn.style.top = '';
+          noBtnPos = {x: 0, y: 0};
+          window.scrollTo(0, 0);
+        });
+    });
+    document.getElementById('giftReplayBtn').addEventListener('click', function() {
+      document.getElementById('giftModalBg').style.display = 'none';
+      document.getElementById('timelineSection').style.display = '';
+      window.scrollTo(0, 0);
+    });
+    // Accessibility: focus trap for modal
+    document.getElementById('modalBg').addEventListener('keydown', function(e) {
+      if (e.key === "Escape") {
+        document.getElementById('modalBg').style.display = 'none';
+      }
+    });
+    document.getElementById('giftModalBg').addEventListener('keydown', function(e) {
+      if (e.key === "Escape") {
+        document.getElementById('giftModalBg').style.display = 'none';
+      }
+    });
+    // Gift animation
+    function playGiftAnimation() {
+      const gift = document.getElementById('giftAnimation');
+      gift.innerHTML = '';
+      // Floating hearts burst
+      for (let i = 0; i < 12; i++) {
+        const h = document.createElement('div');
+        h.style.position = 'absolute';
+        h.style.width = '32px';
+        h.style.height = '32px';
+        h.style.background = 'var(--heart)';
+        h.style.borderRadius = '50% 50% 50% 50% / 60% 60% 40% 40%';
+        h.style.transform = 'rotate(-45deg)';
+        h.style.opacity = '0.85';
+        h.style.left = '44px';
+        h.style.top = '44px';
+        h.style.zIndex = '2';
+        h.style.transition = 'transform 1s cubic-bezier(.68,-0.55,.27,1.55), opacity 1s';
+        setTimeout(() => {
+          const angle = (2 * Math.PI * i) / 12;
+          const r = 40 + Math.random() * 30;
+          h.style.transform = `translate(${Math.cos(angle)*r}px,${Math.sin(angle)*r}px) scale(1.3) rotate(-45deg)`;
+          h.style.opacity = '0';
+        }, 100);
+        gift.appendChild(h);
+      }
+      // Gift box
+      const box = document.createElement('div');
+      box.style.position = 'absolute';
+      box.style.left = '30px';
+      box.style.top = '30px';
+      box.style.width = '60px';
+      box.style.height = '60px';
+      box.style.background = 'linear-gradient(135deg, #ffe4ec 60%, #fff8f0 100%)';
+      box.style.borderRadius = '12px';
+      box.style.boxShadow = '0 2px 12px rgba(255, 111, 145, 0.13)';
+      box.style.zIndex = '3';
+      gift.appendChild(box);
+      // Ribbon
+      const ribbon = document.createElement('div');
+      ribbon.style.position = 'absolute';
+      ribbon.style.left = '58px';
+      ribbon.style.top = '30px';
+      ribbon.style.width = '4px';
+      ribbon.style.height = '60px';
+      ribbon.style.background = 'var(--accent)';
+      ribbon.style.borderRadius = '2px';
+      ribbon.style.zIndex = '4';
+      gift.appendChild(ribbon);
+      const ribbonH = document.createElement('div');
+      ribbonH.style.position = 'absolute';
+      ribbonH.style.left = '30px';
+      ribbonH.style.top = '58px';
+      ribbonH.style.width = '60px';
+      ribbonH.style.height = '4px';
+      ribbonH.style.background = 'var(--accent)';
+      ribbonH.style.borderRadius = '2px';
+      ribbonH.style.zIndex = '4';
+      gift.appendChild(ribbonH);
+      // Bow
+      const bow = document.createElement('div');
+      bow.style.position = 'absolute';
+      bow.style.left = '58px';
+      bow.style.top = '22px';
+      bow.style.width = '16px';
+      bow.style.height = '16px';
+      bow.style.background = 'var(--accent)';
+      bow.style.borderRadius = '50%';
+      bow.style.zIndex = '5';
+      gift.appendChild(bow);
+      // Hide special message until button is clicked
+      const msg = document.getElementById('giftSpecialMsg');
+      if (msg) {
+        msg.style.display = 'none';
+      }
+    }
+    // Focus main card on load
+    window.onload = () => {
+      document.getElementById('landing').focus();
+    };
+  </script>
+</body>
+</html>
